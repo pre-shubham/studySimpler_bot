@@ -26,3 +26,24 @@ PLANS = {
 }
 
 MAX_QUESTION_LENGTH = 2000
+
+
+QUIZ_QUESTION_LIMITS = {
+    "free": 5,
+    "premium": 10,
+    "pro": 15
+}
+
+QUIZ_DIFFICULTIES = [
+    "easy",
+    "medium",
+    "hard"
+]
+
+INTERVIEW_PLANS = [
+    "premium",
+    "pro"
+]
+
+MAX_INTERVIEW_ANSWER_LENGTH = 2000
+

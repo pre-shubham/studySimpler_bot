@@ -1,5 +1,6 @@
 
 from telegram import Update
+
 from telegram.ext import ContextTypes
 
 from app.services.user_service import register_user
@@ -26,27 +27,31 @@ async def start(
 
         "Your Personal AI Engineering Mentor\n\n"
 
-        "📚 DSA\n"
-        "📚 DBMS\n"
-        "📚 Operating Systems\n"
-        "📚 Computer Networks\n"
-        "🐍 Python\n"
-        "🎯 GATE Preparation\n"
-        "💼 Placement Preparation\n\n"
+        f"Plan: {stats['plan'].upper()}\n"
 
-        f"Current plan: {stats['plan'].upper()}\n"
+        f"Questions remaining: {stats['remaining']}\n\n"
 
-        f"Questions remaining today: "
-        f"{stats['remaining']}\n\n"
+        "📚 LEARNING CENTER\n\n"
 
-        "Ask me any engineering question!\n\n"
-        "/subjects - Explore subjects and study notes\n"
+        "/subjects - Study notes\n"
+
+        "/quiz - Practice MCQ quizzes\n"
+
+        "/interview - Mock technical interview\n\n"
+
+        "📊 ACCOUNT\n\n"
 
         "/profile - Your profile\n"
-        "/usage - Daily question usage\n"
+
+        "/usage - Daily usage\n"
+
         "/plans - Subscription plans\n"
-        "/upgrade - Upgrade plan\n"
-        "/help - Available commands"
+
+        "/upgrade - Upgrade subscription\n"
+
+        "/help - All available commands\n\n"
+
+        "Or send any engineering question!"
     )
 
 
@@ -59,20 +64,37 @@ async def help_command(
 
         "🤖 STUDYSIMPLER HELP\n\n"
 
-        "/start - Start the bot\n"
+        "📚 LEARNING\n"
 
-        "/profile - View your profile\n"
+        "/subjects - Explore subjects\n"
 
-        "/usage - Check daily question usage\n"
+        "/quiz - Start or resume quiz\n"
 
-        "/plans - View subscription plans\n"
-        
-        "/subjects - Explore subjects and study notes\n"
+        "/quizhistory - Quiz history\n"
+
+        "/cancelquiz - Cancel quiz\n\n"
+
+        "💼 INTERVIEW\n"
+
+        "/interview - Mock interview\n"
+
+        "/interviewhistory - Interview history\n"
+
+        "/cancelinterview - Exit interview\n\n"
+
+        "👤 ACCOUNT\n"
+
+        "/profile - Your profile\n"
+
+        "/usage - Daily usage\n"
+
+        "/plans - Subscription plans\n"
 
         "/upgrade - Upgrade subscription\n"
 
+        "/start - Main menu\n"
+
         "/help - Get help\n\n"
 
-        "Send any engineering-related question "
-        "to receive an AI-generated answer."
+        "Send any engineering question for AI assistance."
     )
