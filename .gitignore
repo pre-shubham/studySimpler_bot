@@ -1,0 +1,56 @@
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+myenv/
+venv/
+.venv/
+env/
+
+# Python cache files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDE and editor settings
+.vscode/
+.idea/
+
+# Log files
+*.log
+logs/
+
+# Testing cache
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Temporary development scripts
+/test_gemini.py
+/check_models.py
+/test_subscription.py
+/test_usage.py
+
+# Local database files and backups
+*.sqlite3
+*.db
+backups/
+dump/
+
+# Build and distribution files
+build/
+dist/
+*.egg-info/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
