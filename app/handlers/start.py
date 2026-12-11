@@ -40,6 +40,7 @@ async def start(
         f"{stats['remaining']}\n\n"
 
         "Ask me any engineering question!\n\n"
+        "/subjects - Explore subjects and study notes\n"
 
         "/profile - Your profile\n"
         "/usage - Daily question usage\n"
@@ -65,6 +66,8 @@ async def help_command(
         "/usage - Check daily question usage\n"
 
         "/plans - View subscription plans\n"
+        
+        "/subjects - Explore subjects and study notes\n"
 
         "/upgrade - Upgrade subscription\n"
 

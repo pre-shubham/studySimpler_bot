@@ -3,7 +3,6 @@ import os
 import logging
 
 from dotenv import load_dotenv
-
 from telegram import BotCommand
 
 from telegram.ext import (
@@ -18,17 +17,22 @@ from telegram.ext import (
 from app.database import connect_db, close_db
 
 from app.handlers.start import start, help_command
-
 from app.handlers.ai_chat import handle_message
-
 from app.handlers.profile import profile
-
 from app.handlers.usage import usage
 
 from app.handlers.subscription import (
     plans,
     upgrade,
     upgrade_callback
+)
+
+from app.handlers.subjects import (
+    subjects,
+    subject_callback,
+    topic_callback,
+    note_callback,
+    subjects_back
 )
 
 
@@ -49,6 +53,7 @@ async def post_init(application: Application):
 
     await application.bot.set_my_commands([
         BotCommand("start", "Start StudySimplerBot"),
+        BotCommand("subjects", "Explore engineering subjects"),
         BotCommand("profile", "View your profile"),
         BotCommand("usage", "Check daily usage"),
         BotCommand("plans", "View subscription plans"),
@@ -77,13 +82,12 @@ async def error_handler(
     )
 
 
+# Main function
+
 def main():
 
     if not TOKEN:
-
-        raise ValueError(
-            "Telegram token is missing"
-        )
+        raise ValueError("Telegram token is missing")
 
     app = (
         Application.builder()
@@ -108,7 +112,9 @@ def main():
 
     private = filters.ChatType.PRIVATE
 
-    # Register commands
+    # ==============================
+    # Command handlers
+    # ==============================
 
     app.add_handler(
         CommandHandler(
@@ -146,7 +152,17 @@ def main():
         )
     )
 
-    # Handle subscription button clicks
+    # Day 5 subject command
+
+    app.add_handler(
+        CommandHandler(
+            "subjects", subjects, filters=private
+        )
+    )
+
+    # ==============================
+    # Subscription callback
+    # ==============================
 
     app.add_handler(
         CallbackQueryHandler(
@@ -155,21 +171,61 @@ def main():
         )
     )
 
-    # Handle normal text messages
+    # ==============================
+    # Day 5 subject callbacks
+    # ==============================
+
+    app.add_handler(
+        CallbackQueryHandler(
+            subject_callback,
+            pattern=r"^sub:[a-z]+$"
+        )
+    )
+
+    app.add_handler(
+        CallbackQueryHandler(
+            topic_callback,
+            pattern=r"^topic:[a-z]+:\d+$"
+        )
+    )
+
+    app.add_handler(
+        CallbackQueryHandler(
+            note_callback,
+            pattern=(
+                r"^note:[a-z]+:\d+:"
+                r"(detailed|revision|exam|interview|advanced)$"
+            )
+        )
+    )
+
+    app.add_handler(
+        CallbackQueryHandler(
+            subjects_back,
+            pattern=r"^subjects_back$"
+        )
+    )
+
+    # ==============================
+    # Normal AI text messages
+    # ==============================
 
     app.add_handler(
         MessageHandler(
             filters.TEXT
             & private
             & ~filters.COMMAND,
-
             handle_message
         )
     )
 
+    # Register global error handler
+
     app.add_error_handler(error_handler)
 
     print("Starting StudySimplerBot...")
+
+    # Start the bot
 
     app.run_polling()
 
@@ -177,4 +233,3 @@ def main():
 if __name__ == "__main__":
 
     main()
-
